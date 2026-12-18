@@ -8,7 +8,7 @@ Student ID   : F2023376068
 Course       : AI 375 - Computer Vision
 Due Date     : December 20, 2026
 Total Marks  : 10
-GitHub Repo  : https://github.com/Hasaan901/CV-Assignment-02-YOLOv8
+GitHub Repo  : https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8
 
 1. PROJECT OBJECTIVE
 --------------------

@@ -3,7 +3,7 @@
 - **Student:** Hasaan Ahmad (`F2023376068`)
 - **Course:** AI 375 – Computer Vision (Assignment 02)
 - **Due Date:** December 20, 2026 | **Total Marks:** 10
-- **Repository:** [https://github.com/Hasaan901/CV-Assignment-02-YOLOv8](https://github.com/Hasaan901/CV-Assignment-02-YOLOv8)
+- **Repository:** [https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8)
 
 ## Project Objective
 This project experimentally investigates whether domain fine-tuning `YOLOv8n` on the aerial **VisDrone2019-DET** benchmark improves small-object detection compared with the original COCO-pretrained `YOLOv8n` baseline (`yolov8n.pt`) under identical resolution (`640×640`), NMS settings, hardware, and unseen test-dev images.
