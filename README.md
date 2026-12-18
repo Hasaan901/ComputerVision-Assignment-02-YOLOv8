@@ -8,6 +8,14 @@
 ## Project Objective
 This project experimentally investigates whether domain fine-tuning `YOLOv8n` on the aerial **VisDrone2019-DET** benchmark improves small-object detection compared with the original COCO-pretrained `YOLOv8n` baseline (`yolov8n.pt`) under identical resolution (`640×640`), NMS settings, hardware, and unseen test-dev images.
 
+## Real-Time Detection Demo
+> **Note:** GitHub's file viewer does not stream large `.mp4` blobs inline (`View raw` downloads the file). Below is an animated preview of `demo/detection_demo.mp4`, plus direct download links for both full MP4 recordings:
+
+![YOLOv8n VisDrone Detection Preview](demo/demo_preview.gif)
+
+- **VisDrone Aerial Demo (`18.0 s`, `24 FPS`, `1400×788`, `136.46` mean FPS):** [Download `demo/detection_demo.mp4`](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/detection_demo.mp4)
+- **Custom Street-Traffic Demo (`20.02 s`, `29.97 FPS`, `1280×720`, `97.52` mean FPS):** [Download `demo/detection_demo_custom.mp4`](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/detection_demo_custom.mp4)
+
 ## Dataset & Preprocessing
 - **Official Sources:**
   - [VisDrone/VisDrone-Dataset (GitHub)](https://github.com/VisDrone/VisDrone-Dataset)
