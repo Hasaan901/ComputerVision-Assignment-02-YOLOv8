@@ -8,13 +8,16 @@
 ## Project Objective
 This project experimentally investigates whether domain fine-tuning `YOLOv8n` on the aerial **VisDrone2019-DET** benchmark improves small-object detection compared with the original COCO-pretrained `YOLOv8n` baseline (`yolov8n.pt`) under identical resolution (`640×640`), NMS settings, hardware, and unseen test-dev images.
 
-## Real-Time Detection Demo
-> **Note:** GitHub's file viewer does not stream `.mp4` blobs inline (`View raw` downloads the file). Below is an animated preview of `demo/detection_demo.mp4`, plus direct download links for both the input and output MP4 videos:
+## Real-Time Detection Demo (3 Aerial Input + Output Pairs)
+> **Note:** GitHub's file viewer does not stream `.mp4` blobs inline (`View raw` downloads the file). Below is an animated preview of `demo/detection_demo.mp4`, followed by direct download links for all three input and detection-output MP4 pairs:
 
 ![YOLOv8n VisDrone Detection Preview](demo/demo_preview.gif)
 
-- **Input Video (`17.03 s`, `30 FPS`, `1920×1080` top-down aerial intersection):** [Download `demo/input_demo.mp4`](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/input_demo.mp4)
-- **Detection Output (`17.03 s`, `30 FPS`, `1920×1080`, `52.3` mean FPS, `12,106` detections):** [Download `demo/detection_demo.mp4`](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/detection_demo.mp4)
+| Scenario | Input Video | Detection Output (`weights/best.pt`) | Stats |
+|---|---|---|---|
+| **1. Top-Down Intersection (90° Nadir)** | [input_demo.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/input_demo.mp4) | [detection_demo.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/detection_demo.mp4) | `17.03 s`, `30 FPS`, `1920×1080`, `52.3` mean FPS, `12,106` detections |
+| **2. Aerial Highway Overpass & Plaza** | [video2_aerial_overpass_input.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/video2_aerial_overpass_input.mp4) | [video2_aerial_overpass_output.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/video2_aerial_overpass_output.mp4) | `18.00 s`, `24 FPS`, `1400×788`, `51.52` mean FPS, `9,047` detections |
+| **3. Night Aerial Curved Highway** | [video3_night_highway_input.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/video3_night_highway_input.mp4) | [video3_night_highway_output.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/video3_night_highway_output.mp4) | `15.00 s`, `23 FPS`, `1400×788`, `60.91` mean FPS, `5,716` detections |
 
 ## Dataset & Preprocessing
 - **Official Sources:**
@@ -136,6 +139,10 @@ CV_Assignment_02_F2023376068/
 └── demo/
     ├── input_demo.mp4
     ├── detection_demo.mp4
+    ├── video2_aerial_overpass_input.mp4
+    ├── video2_aerial_overpass_output.mp4
+    ├── video3_night_highway_input.mp4
+    ├── video3_night_highway_output.mp4
     └── demo_preview.gif
 ```
 

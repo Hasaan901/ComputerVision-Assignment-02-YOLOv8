@@ -105,12 +105,14 @@ Real-Time Detection Demo:
   Live Webcam     : python src/realtime_demo.py --source 0 --display --duration 18
   RTSP/Video File : python src/realtime_demo.py --source <video_or_stream> --output demo/detection_demo.mp4 --duration 18
 
-  Note on demo/input_demo.mp4 & demo/detection_demo.mp4:
-  demo/input_demo.mp4 (17.03 s, 30 FPS, 1920x1080 top-down aerial intersection video)
-  was streamed through src/realtime_demo.py (--imgsz 1280 --conf 0.45 --iou 0.25) using
-  weights/best.pt on Apple M4 MPS to produce demo/detection_demo.mp4 (17.03 s, 30 FPS,
-  H.264, 52.3 mean measured FPS, 12,106 detections). Live webcam execution is also
-  supported via --source 0.
+  Included 3 Input/Output Demo Pairs (src/realtime_demo.py + weights/best.pt, MPS):
+  1. Top-Down Intersection (17.03 s, 30 FPS, 1920x1080):
+     demo/input_demo.mp4 -> demo/detection_demo.mp4 (52.3 mean FPS, 12,106 detections)
+  2. Aerial Overpass & Plaza (18.00 s, 24 FPS, 1400x788, VisDrone seq 9999938):
+     demo/video2_aerial_overpass_input.mp4 -> demo/video2_aerial_overpass_output.mp4 (51.52 mean FPS, 9,047 detections)
+  3. Night Aerial Highway (15.00 s, 23 FPS, 1400x788, VisDrone seq 9999952):
+     demo/video3_night_highway_input.mp4 -> demo/video3_night_highway_output.mp4 (60.91 mean FPS, 5,716 detections)
+  Live webcam execution is also supported via --source 0.
 
 7. ACTUAL EXPERIMENTAL RESULTS (1,610 TEST-DEV IMAGES, 640x640, MPS)
 --------------------------------------------------------------------
@@ -170,6 +172,10 @@ CV_Assignment_02_F2023376068/
 |-- demo/
     |-- input_demo.mp4
     |-- detection_demo.mp4
+    |-- video2_aerial_overpass_input.mp4
+    |-- video2_aerial_overpass_output.mp4
+    |-- video3_night_highway_input.mp4
+    |-- video3_night_highway_output.mp4
     |-- demo_preview.gif
 
 9. KNOWN LIMITATIONS
