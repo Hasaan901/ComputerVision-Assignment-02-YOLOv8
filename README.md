@@ -8,16 +8,13 @@
 ## Project Objective
 This project experimentally investigates whether domain fine-tuning `YOLOv8n` on the aerial **VisDrone2019-DET** benchmark improves small-object detection compared with the original COCO-pretrained `YOLOv8n` baseline (`yolov8n.pt`) under identical resolution (`640×640`), NMS settings, hardware, and unseen test-dev images.
 
-## Real-Time Detection Demo (3 Aerial Input + Output Pairs)
-> **Note:** GitHub's file viewer does not stream `.mp4` blobs inline (`View raw` downloads the file). Below is an animated preview of `demo/detection_demo.mp4`, followed by direct download links for all three input and detection-output MP4 pairs:
+## Real-Time Detection Demo (2 Aerial Input + Output Pairs)
+> **Note:** GitHub's file viewer does not stream `.mp4` blobs inline (`View raw` downloads the file). Below are animated previews and direct download links for both user-provided aerial input and detection-output MP4 pairs:
 
-![YOLOv8n VisDrone Detection Preview](demo/demo_preview.gif)
-
-| Scenario | Input Video | Detection Output (`weights/best.pt`) | Stats |
-|---|---|---|---|
-| **1. Top-Down Intersection (90° Nadir)** | [input_demo.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/input_demo.mp4) | [detection_demo.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/detection_demo.mp4) | `17.03 s`, `30 FPS`, `1920×1080`, `52.3` mean FPS, `12,106` detections |
-| **2. Aerial Highway Overpass & Plaza** | [video2_aerial_overpass_input.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/video2_aerial_overpass_input.mp4) | [video2_aerial_overpass_output.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/video2_aerial_overpass_output.mp4) | `18.00 s`, `24 FPS`, `1400×788`, `51.52` mean FPS, `9,047` detections |
-| **3. Night Aerial Curved Highway** | [video3_night_highway_input.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/video3_night_highway_input.mp4) | [video3_night_highway_output.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/video3_night_highway_output.mp4) | `15.00 s`, `23 FPS`, `1400×788`, `60.91` mean FPS, `5,716` detections |
+| Preview | Scenario | Input Video | Detection Output (`weights/best.pt`) | Stats |
+|---|---|---|---|---|
+| ![Demo 1](demo/demo_preview.gif) | **1. Top-Down Intersection (90° Nadir)** | [input_demo.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/input_demo.mp4) | [detection_demo.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/detection_demo.mp4) | `17.03 s`, `30 FPS`, `1920×1080`, `52.3` mean FPS, `12,106` detections |
+| ![Demo 2](demo/demo_preview_2.gif) | **2. Mountain Road Oblique Drone View** | [input_demo_2.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/input_demo_2.mp4) | [detection_demo_2.mp4](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/detection_demo_2.mp4) | `10.81 s`, `59.94 FPS`, `1080×1920`, `46.51` mean FPS, `3,582` detections |
 
 ## Dataset & Preprocessing
 - **Official Sources:**
@@ -80,7 +77,10 @@ python src/realtime_demo.py --source 0 --display --duration 18
 python src/realtime_demo.py --source path/to/video.mp4 --output demo/detection_demo.mp4 --duration 18
 ```
 
-> **Demo Video Note:** `demo/input_demo.mp4` (`17.03 s`, `30 FPS`, `1920×1080` top-down aerial intersection video) was processed frame-by-frame through `src/realtime_demo.py` (`--imgsz 1280 --conf 0.45 --iou 0.25`) using `weights/best.pt` on Apple M4 MPS, producing `demo/detection_demo.mp4` (`17.03 s`, `30 FPS`, H.264, `52.3` mean measured FPS, `12,106` total detections). Live webcam capture is also supported via `--source 0`.
+> **Demo Video Note:** Both user-provided aerial clips were processed with `src/realtime_demo.py` using `weights/best.pt` on Apple M4 MPS:
+> 1. `demo/input_demo.mp4` → `demo/detection_demo.mp4` (`17.03 s`, `30 FPS`, `1920×1080`, `52.3` mean FPS, `12,106` detections).
+> 2. `demo/input_demo_2.mp4` → `demo/detection_demo_2.mp4` (`10.81 s`, `59.94 FPS`, `1080×1920`, `46.51` mean FPS, `3,582` detections).
+> Live webcam capture is also supported via `--source 0`.
 
 ## Experimental Results (1,610 Test-Dev Images, `640×640`, Apple M4 MPS)
 
@@ -139,11 +139,10 @@ CV_Assignment_02_F2023376068/
 └── demo/
     ├── input_demo.mp4
     ├── detection_demo.mp4
-    ├── video2_aerial_overpass_input.mp4
-    ├── video2_aerial_overpass_output.mp4
-    ├── video3_night_highway_input.mp4
-    ├── video3_night_highway_output.mp4
-    └── demo_preview.gif
+    ├── input_demo_2.mp4
+    ├── detection_demo_2.mp4
+    ├── demo_preview.gif
+    └── demo_preview_2.gif
 ```
 
 ## Known Limitations
