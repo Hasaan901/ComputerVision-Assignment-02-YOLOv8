@@ -70,9 +70,9 @@ def run_realtime_detection(
     weights_path: Path,
     source: int | str,
     output_path: Path,
-    imgsz: int = 640,
-    conf: float = 0.25,
-    iou: float = 0.45,
+    imgsz: int = 1280,
+    conf: float = 0.45,
+    iou: float = 0.25,
     agnostic_nms: bool = True,
     max_duration: float = 18.0,
     display: bool = False,
@@ -177,8 +177,8 @@ def main() -> None:
     parser.add_argument("--source", type=str, default="0", help="Webcam index (e.g., 0), RTSP/HTTP stream URL, or video file path.")
     parser.add_argument("--output", type=Path, default=project_dir / "demo" / "detection_demo.mp4")
     parser.add_argument("--imgsz", type=int, default=1280, help="Inference resolution (e.g., 640 or 1280 for high-res aerial video).")
-    parser.add_argument("--conf", type=float, default=0.38, help="Confidence threshold.")
-    parser.add_argument("--iou", type=float, default=0.45, help="NMS IoU threshold.")
+    parser.add_argument("--conf", type=float, default=0.45, help="Confidence threshold.")
+    parser.add_argument("--iou", type=float, default=0.25, help="NMS IoU threshold.")
     parser.add_argument("--no-agnostic-nms", action="store_true", help="Disable class-agnostic NMS.")
     parser.add_argument("--duration", type=float, default=18.0, help="Target recorded video duration in seconds (15-20s).")
     parser.add_argument("--display", action="store_true", help="Display live OpenCV window while recording.")

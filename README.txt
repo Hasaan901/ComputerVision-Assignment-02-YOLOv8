@@ -107,9 +107,9 @@ Real-Time Detection Demo:
 
   Note on demo/input_demo.mp4 & demo/detection_demo.mp4:
   demo/input_demo.mp4 (17.03 s, 30 FPS, 1920x1080 top-down aerial intersection video)
-  was streamed through src/realtime_demo.py (--imgsz 1280 --conf 0.38 --iou 0.45) using
+  was streamed through src/realtime_demo.py (--imgsz 1280 --conf 0.45 --iou 0.25) using
   weights/best.pt on Apple M4 MPS to produce demo/detection_demo.mp4 (17.03 s, 30 FPS,
-  H.264, 52.3 mean measured FPS, 13,347 detections). Live webcam execution is also
+  H.264, 52.3 mean measured FPS, 12,106 detections). Live webcam execution is also
   supported via --source 0.
 
 7. ACTUAL EXPERIMENTAL RESULTS (1,610 TEST-DEV IMAGES, 640x640, MPS)

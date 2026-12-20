@@ -14,7 +14,7 @@ This project experimentally investigates whether domain fine-tuning `YOLOv8n` on
 ![YOLOv8n VisDrone Detection Preview](demo/demo_preview.gif)
 
 - **Input Video (`17.03 s`, `30 FPS`, `1920×1080` top-down aerial intersection):** [Download `demo/input_demo.mp4`](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/input_demo.mp4)
-- **Detection Output (`17.03 s`, `30 FPS`, `1920×1080`, `52.3` mean FPS, `13,347` detections):** [Download `demo/detection_demo.mp4`](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/detection_demo.mp4)
+- **Detection Output (`17.03 s`, `30 FPS`, `1920×1080`, `52.3` mean FPS, `12,106` detections):** [Download `demo/detection_demo.mp4`](https://github.com/Hasaan901/ComputerVision-Assignment-02-YOLOv8/raw/main/demo/detection_demo.mp4)
 
 ## Dataset & Preprocessing
 - **Official Sources:**
@@ -77,7 +77,7 @@ python src/realtime_demo.py --source 0 --display --duration 18
 python src/realtime_demo.py --source path/to/video.mp4 --output demo/detection_demo.mp4 --duration 18
 ```
 
-> **Demo Video Note:** `demo/input_demo.mp4` (`17.03 s`, `30 FPS`, `1920×1080` top-down aerial intersection video) was processed frame-by-frame through `src/realtime_demo.py` (`--imgsz 1280 --conf 0.38 --iou 0.45`) using `weights/best.pt` on Apple M4 MPS, producing `demo/detection_demo.mp4` (`17.03 s`, `30 FPS`, H.264, `52.3` mean measured FPS, `13,347` total detections). Live webcam capture is also supported via `--source 0`.
+> **Demo Video Note:** `demo/input_demo.mp4` (`17.03 s`, `30 FPS`, `1920×1080` top-down aerial intersection video) was processed frame-by-frame through `src/realtime_demo.py` (`--imgsz 1280 --conf 0.45 --iou 0.25`) using `weights/best.pt` on Apple M4 MPS, producing `demo/detection_demo.mp4` (`17.03 s`, `30 FPS`, H.264, `52.3` mean measured FPS, `12,106` total detections). Live webcam capture is also supported via `--source 0`.
 
 ## Experimental Results (1,610 Test-Dev Images, `640×640`, Apple M4 MPS)
 
