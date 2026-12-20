@@ -72,7 +72,8 @@ def run_realtime_detection(
     output_path: Path,
     imgsz: int = 640,
     conf: float = 0.25,
-    iou: float = 0.65,
+    iou: float = 0.45,
+    agnostic_nms: bool = True,
     max_duration: float = 18.0,
     display: bool = False,
 ) -> dict:
@@ -102,7 +103,9 @@ def run_realtime_detection(
 
     # Warm-up inference on a dummy frame
     dummy = np.zeros((height, width, 3), dtype=np.uint8)
-    _ = model.predict(source=dummy, imgsz=imgsz, conf=conf, iou=iou, device=device, verbose=False)
+    _ = model.predict(
+        source=dummy, imgsz=imgsz, conf=conf, iou=iou, agnostic_nms=agnostic_nms, device=device, verbose=False
+    )
 
     frame_count = 0
     total_detections = 0
@@ -116,7 +119,16 @@ def run_realtime_detection(
                 break
 
             t0 = time.perf_counter()
-            res = model.predict(source=frame, imgsz=imgsz, conf=conf, iou=iou, max_det=300, device=device, verbose=False)[0]
+            res = model.predict(
+                source=frame,
+                imgsz=imgsz,
+                conf=conf,
+                iou=iou,
+                agnostic_nms=agnostic_nms,
+                max_det=300,
+                device=device,
+                verbose=False,
+            )[0]
             dt = max(time.perf_counter() - t0, 1e-6)
             inst_fps = 1.0 / dt
             fps_list.append(inst_fps)
@@ -164,9 +176,10 @@ def main() -> None:
     parser.add_argument("--weights", type=Path, default=project_dir / "weights" / "best.pt")
     parser.add_argument("--source", type=str, default="0", help="Webcam index (e.g., 0), RTSP/HTTP stream URL, or video file path.")
     parser.add_argument("--output", type=Path, default=project_dir / "demo" / "detection_demo.mp4")
-    parser.add_argument("--imgsz", type=int, default=640)
-    parser.add_argument("--conf", type=float, default=0.25)
-    parser.add_argument("--iou", type=float, default=0.65)
+    parser.add_argument("--imgsz", type=int, default=1280, help="Inference resolution (e.g., 640 or 1280 for high-res aerial video).")
+    parser.add_argument("--conf", type=float, default=0.38, help="Confidence threshold.")
+    parser.add_argument("--iou", type=float, default=0.45, help="NMS IoU threshold.")
+    parser.add_argument("--no-agnostic-nms", action="store_true", help="Disable class-agnostic NMS.")
     parser.add_argument("--duration", type=float, default=18.0, help="Target recorded video duration in seconds (15-20s).")
     parser.add_argument("--display", action="store_true", help="Display live OpenCV window while recording.")
     args = parser.parse_args()
@@ -178,6 +191,7 @@ def main() -> None:
         imgsz=args.imgsz,
         conf=args.conf,
         iou=args.iou,
+        agnostic_nms=not args.no_agnostic_nms,
         max_duration=args.duration,
         display=args.display,
     )

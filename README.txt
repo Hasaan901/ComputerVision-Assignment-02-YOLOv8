@@ -105,11 +105,12 @@ Real-Time Detection Demo:
   Live Webcam     : python src/realtime_demo.py --source 0 --display --duration 18
   RTSP/Video File : python src/realtime_demo.py --source <video_or_stream> --output demo/detection_demo.mp4 --duration 18
 
-  Note on demo/detection_demo.mp4: Because live camera access to an outdoor aerial
-  traffic scene was unavailable in this environment, demo/detection_demo.mp4 (18.0 s,
-  24 FPS, H.264, 136.46 mean measured FPS, 9,761 detections) was recorded by streaming
-  consecutive aerial frames from VisDrone test-dev sequence 9999938 through
-  src/realtime_demo.py using weights/best.pt.
+  Note on demo/input_demo.mp4 & demo/detection_demo.mp4:
+  demo/input_demo.mp4 (17.03 s, 30 FPS, 1920x1080 top-down aerial intersection video)
+  was streamed through src/realtime_demo.py (--imgsz 1280 --conf 0.38 --iou 0.45) using
+  weights/best.pt on Apple M4 MPS to produce demo/detection_demo.mp4 (17.03 s, 30 FPS,
+  H.264, 52.3 mean measured FPS, 13,347 detections). Live webcam execution is also
+  supported via --source 0.
 
 7. ACTUAL EXPERIMENTAL RESULTS (1,610 TEST-DEV IMAGES, 640x640, MPS)
 --------------------------------------------------------------------
@@ -167,7 +168,9 @@ CV_Assignment_02_F2023376068/
 |       |-- finetuned/
 |       |-- comparisons/
 |-- demo/
+    |-- input_demo.mp4
     |-- detection_demo.mp4
+    |-- demo_preview.gif
 
 9. KNOWN LIMITATIONS
 --------------------
